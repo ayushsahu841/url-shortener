@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stats</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>URL Statistics</h1>
+
+    <div id="stats">
+        Loading...
+    </div>
+
+</div>
+
+<script>
+
+const shortCode = "{{ short_code }}";
+
+async function loadStats(){
+
+    const response = await fetch(`/stats/${shortCode}`);
+
+    const data = await response.json();
+
+    document.getElementById("stats").innerHTML = `
+
+        <p><b>Original URL:</b></p>
+        <a href="${data.original_url}">
+            ${data.original_url}
+        </a>
+
+        <br><br>
+
+        <p><b>Short URL:</b></p>
+        <a href="http://127.0.0.1:8000/${data.short_code}">
+            http://127.0.0.1:8000/${data.short_code}
+        </a>
+
+        <br><br>
+
+        <p><b>Total Clicks:</b></p>
+        ${data.click_count}
+
+        <br><br>
+
+        <p><b>Created At:</b></p>
+        ${data.created_at}
+
+    `;
+}
+
+loadStats();
+
+</script>
+
+</body>
+</html>
